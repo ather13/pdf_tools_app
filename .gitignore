@@ -1,0 +1,32 @@
+# Ignore the virtual environment folder
+env/
+venv/
+ENV/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Vendor dependencies
+vendor/
+fonts/
+
+# Output / uploads
+uploads/
+output/
+tmp/
+*.pdf
+
+# Environment / secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
