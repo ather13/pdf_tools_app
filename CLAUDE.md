@@ -25,10 +25,11 @@ No other tests exist — there is no pytest setup.
 
 ## External Dependencies
 
-Three external binaries are required or optional:
+Two external binaries are required or optional:
 - **OCR tool** — Tesseract-OCR binary; Windows default path: `C:\Program Files\Tesseract-OCR\tesseract.exe`
 - **Webpage → PDF tool** — wkhtmltopdf; Windows default path: `C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe`
-- **PDF → Images / Compare / OCR / Edit tools** — Poppler (for `pdf2image` rendering). Set `POPPLER_PATH` env var to the Poppler `bin/` directory, or add it to system PATH.
+
+Page rendering (PDF → Images, Compare, Sign, Edit tools) uses **PyMuPDF** (`fitz`) — a pure-Python package, no external binary needed.
 
 If a binary is missing, the tool shows a Streamlit error message rather than crashing.
 
@@ -57,7 +58,7 @@ Each tool is a single Python function in its own `tools/*.py` module. All tool f
 | `pypdf` | Structural operations: merge, split, rotate, encrypt; page merging for overlays |
 | `pikepdf` | Compression, linearization, content stream injection (redaction, rect fill) |
 | `pdfplumber` | Text extraction with positions, image listing |
-| `pdf2image` | Page rendering to PIL images (requires Poppler binary) |
+| `pymupdf` (`fitz`) | Page rendering to images (no external binary required) |
 | `reportlab` | Building PDF overlays: text, images, watermarks |
 | `pdf2docx` | PDF → Word conversion |
 | `streamlit-drawable-canvas` | Signature drawing widget |

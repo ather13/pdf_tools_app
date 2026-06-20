@@ -863,8 +863,18 @@ elif tool == "Sign PDF":
                     if st.button("Reset", key="sig_reset_canvas"):
                         st.session_state["_sig_cv_reset"] = st.session_state.get("_sig_cv_reset", 0) + 1
                         st.rerun()
-                except Exception:
-                    pass
+                except Exception as e:
+                    st.warning(f"PDF preview unavailable: {e}")
+                    st_canvas(
+                        drawing_mode="rect",
+                        fill_color="rgba(229, 57, 53, 0.15)",
+                        stroke_color="#e53935",
+                        stroke_width=2,
+                        width=320,
+                        height=400,
+                        display_toolbar=False,
+                        key=f"sig_place_canvas_p{int(sig_page)}_{st.session_state.get('_sig_cv_reset', 0)}_fallback",
+                    )
         else:
             st.info("Upload a PDF above to enable click-to-place.")
         sc1, sc2 = st.columns(2)
@@ -908,8 +918,18 @@ elif tool == "Sign PDF":
                     if st.button("Reset", key="ini_reset_canvas"):
                         st.session_state["_ini_cv_reset"] = st.session_state.get("_ini_cv_reset", 0) + 1
                         st.rerun()
-                except Exception:
-                    pass
+                except Exception as e:
+                    st.warning(f"PDF preview unavailable: {e}")
+                    st_canvas(
+                        drawing_mode="rect",
+                        fill_color="rgba(21, 101, 192, 0.15)",
+                        stroke_color="#1565c0",
+                        stroke_width=2,
+                        width=320,
+                        height=400,
+                        display_toolbar=False,
+                        key=f"ini_place_canvas_p{int(ini_page)}_{st.session_state.get('_ini_cv_reset', 0)}_fallback",
+                    )
         else:
             st.info("Upload a PDF above to enable click-to-place.")
         ic1, ic2 = st.columns(2)

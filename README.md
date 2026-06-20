@@ -80,10 +80,7 @@ Several tools require external binaries installed on your system:
 
 - **PDF OCR** — Requires [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) (OCR engine). After install, ensure `tesseract` is in your PATH.
 - **Webpage to PDF** — Requires [wkhtmltopdf](https://wkhtmltopdf.org/) (headless browser). On Windows, the app auto-detects the installation at `C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe` or looks in PATH.
-- **PDF → Images, Compare PDFs, OCR, Edit PDF** — Require [Poppler](https://poppler.freedesktop.org/) for page rendering (used by `pdf2image`).
-  - **Windows:** Download from [oschwartz10612/poppler-windows](https://github.com/oschwartz10612/poppler-windows/releases), extract, and either add the `bin/` folder to PATH or set the `POPPLER_PATH` environment variable to the `bin/` folder.
-  - **macOS:** `brew install poppler`
-  - **Linux:** `apt install poppler-utils`
+- **PDF → Images, Compare PDFs, Sign PDF, Edit PDF** — Page rendering is handled by [PyMuPDF](https://pymupdf.readthedocs.io/) (`pip install pymupdf`), which is a pure-Python install — **no external binary required**.
 
 ## Project Structure
 
@@ -127,12 +124,11 @@ All Python dependencies use permissive open-source licenses (MIT, BSD, Apache 2.
 - **PyPDF** — PDF reading/writing, merge, split, rotate, encrypt/decrypt (BSD-3-Clause)
 - **pikepdf** — PDF compression, linearization, content stream manipulation (MPL-2.0)
 - **pdfplumber** — Text and image extraction from PDFs (MIT)
-- **pdf2image** — PDF page rendering to images via Poppler (MIT)
+- **PyMuPDF** — PDF page rendering to images, no external binary required (AGPL-3.0)
 - **ReportLab** — PDF overlay creation, watermarks, annotations (BSD-3-Clause)
 - **Pillow** — Image handling, images-to-PDF conversion (MIT)
 - **pdf2docx** — PDF-to-Word conversion (MIT)
 - **Tesseract** (external binary, optional) — OCR engine for scanned PDFs (Apache 2.0)
-- **Poppler** (external binary, required for rendering tools) — PDF rendering engine (GPL-2.0)
 - **pdfkit** (optional) — Webpage-to-PDF conversion via wkhtmltopdf (MIT)
 
 ## License

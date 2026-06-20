@@ -2,47 +2,25 @@ import io
 import os
 import pdfplumber
 import pikepdf
-from pdf2image import convert_from_path
+import fitz  # PyMuPDF
 from pypdf import PdfReader, PdfWriter
 from reportlab.pdfgen import canvas as rl_canvas
 
 
 def render_page_png(input_path: str, page_index: int, dpi: int = 150):
-    """
-    Render a single PDF page to a PNG image for display in the editor.
-
-    Requires the Poppler binaries to be installed and available on PATH
-    (or set the POPPLER_PATH environment variable).
-
-    Args:
-        input_path: Path to the source PDF.
-        page_index: 0-based page index to render.
-        dpi: Render resolution. The zoom factor is dpi / 72.
-
-    Returns:
-        Tuple of (png_bytes, width_px, height_px, zoom). ``zoom`` is the factor
-        used to convert image pixels back to PDF points: pdf_point = pixel / zoom.
-    """
+    """Render a single PDF page to PNG using PyMuPDF (no external binary required)."""
     if not os.path.exists(input_path):
         raise FileNotFoundError(f"File not found: {input_path}")
 
-    total = len(PdfReader(input_path).pages)
-    if page_index < 0 or page_index >= total:
-        raise ValueError(f"Page index {page_index} out of range (PDF has {total} pages)")
+    doc = fitz.open(input_path)
+    if page_index < 0 or page_index >= len(doc):
+        raise ValueError(f"Page index {page_index} out of range (PDF has {len(doc)} pages)")
 
-    poppler_path = os.environ.get("POPPLER_PATH")
-    pages = convert_from_path(
-        input_path,
-        dpi=dpi,
-        first_page=page_index + 1,
-        last_page=page_index + 1,
-        poppler_path=poppler_path,
-    )
-    img = pages[0]
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
     zoom = dpi / 72.0
-    return buf.getvalue(), img.width, img.height, zoom
+    mat = fitz.Matrix(zoom, zoom)
+    pix = doc[page_index].get_pixmap(matrix=mat, alpha=False)
+    png_bytes = pix.tobytes("png")
+    return png_bytes, pix.width, pix.height, zoom
 
 
 def page_count(input_path: str) -> int:
