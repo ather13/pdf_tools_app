@@ -39,14 +39,13 @@ def _recompress_images(pdf: pikepdf.Pdf, quality: int, pixel_threshold: int) -> 
                 pil_img.save(buf, format="JPEG", quality=quality, optimize=True)
                 jpeg_bytes = buf.getvalue()
 
-                xobj.stream_data = jpeg_bytes
-                xobj["/Filter"] = pikepdf.Name("/DCTDecode")
+                if "/DecodeParms" in xobj:
+                    del xobj["/DecodeParms"]
+                xobj.write(jpeg_bytes, filter=pikepdf.Name("/DCTDecode"))
                 xobj["/ColorSpace"] = pikepdf.Name("/DeviceRGB")
                 xobj["/BitsPerComponent"] = 8
                 xobj["/Width"] = pil_img.width
                 xobj["/Height"] = pil_img.height
-                if "/DecodeParms" in xobj:
-                    del xobj["/DecodeParms"]
             except Exception:
                 pass
 
